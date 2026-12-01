@@ -41,8 +41,8 @@ struct XCStringsToSwift: ParsableCommand {
     }
     
     private func generateCode() throws -> String {
-        let catalogFileURL = URL(filePath: catalogPath, expandingTilde: true)
-        let swiftFileURL = URL(filePath: swiftFilePath, expandingTilde: true)
+        let catalogFileURL = URL(filePath: catalogPath)
+        let swiftFileURL = URL(filePath: swiftFilePath)
         
         let catalogFileContents = try String(contentsOf: catalogFileURL, encoding: .utf8)
         let table = catalogFileURL.deletingPathExtension().lastPathComponent

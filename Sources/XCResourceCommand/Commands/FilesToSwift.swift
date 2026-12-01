@@ -63,7 +63,7 @@ struct FilesToSwift: ParsableCommand {
     
     private func generateCodes() throws -> FileResourceGenerator.Result {
         let request = FileResourceGenerator.Request(
-            resourcesURL: URL(filePath: resourcesPath, expandingTilde: true),
+            resourcesURL: URL(filePath: resourcesPath),
             filePattern: filePattern,
             resourceTypeName: resourceTypeName,
             preservesRelativePath: preservesRelativePath,

@@ -71,7 +71,7 @@ struct FontsToSwift: ParsableCommand {
     
     private func generateCodes() throws -> FontResourceGenerator.Result {
         let request = FontResourceGenerator.Request(
-            resourcesURL: URL(filePath: resourcesPath, expandingTilde: true),
+            resourcesURL: URL(filePath: resourcesPath),
             resourceTypeName: resourceTypeName,
             resourceListName: resourceListName,
             transformsToLatin: transformsToLatin,
