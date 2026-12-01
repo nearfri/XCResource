@@ -24,7 +24,7 @@ public final class TextFileOutputStream: Sendable {
     }
     
     public convenience init(forWritingTo path: String, append shouldAppend: Bool = false) throws {
-        try self.init(forWritingTo: URL(filePath: path, expandingTilde: true))
+        try self.init(forWritingTo: URL(filePath: path))
     }
     
     public func close() throws {

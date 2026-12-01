@@ -39,7 +39,7 @@ extension Config {
         
         private func determineConfigurationFileURL() -> URL {
             if configurationPath != Default.configurationPath {
-                return URL(filePath: configurationPath, expandingTilde: true)
+                return URL(filePath: configurationPath)
             }
             
             let fm = FileManager.default
@@ -52,13 +52,13 @@ extension Config {
             ]
             
             for candidate in candidates {
-                let candidateURL = URL(filePath: candidate, expandingTilde: true)
+                let candidateURL = URL(filePath: candidate)
                 if fm.fileExists(atPath: candidateURL.path(percentEncoded: false)) {
                     return candidateURL
                 }
             }
             
-            return URL(filePath: Default.configurationPath, expandingTilde: true)
+            return URL(filePath: Default.configurationPath)
         }
         
         private func decoder() -> JSONDecoder {

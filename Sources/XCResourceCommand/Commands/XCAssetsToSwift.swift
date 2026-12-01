@@ -71,7 +71,7 @@ struct XCAssetsToSwift: ParsableCommand {
     
     private func generateCodes() throws -> AssetResourceGenerator.Result {
         let request = AssetResourceGenerator.Request(
-            assetCatalogURLs: assetCatalogPaths.map({ URL(filePath: $0, expandingTilde: true) }),
+            assetCatalogURLs: assetCatalogPaths.map({ URL(filePath: $0) }),
             assetTypes: Set(assetTypes.isEmpty ? AssetType.allCases : assetTypes),
             resourceTypeName: resourceTypeName,
             bundle: bundle,
